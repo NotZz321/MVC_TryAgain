@@ -21,20 +21,15 @@ public class controller {
 
     }
 
-    public String checkFood(Food food) {
-        if (food.getId().indexOf(1) == '0') {
-            return "Error id is undefine";
+    public String checkFood(String id) {
+        if (id.indexOf(1) == '0') {
+            return "Error ID is undefine";
         }
 
-        if (data.checkFoodIdHaveIn(food.getId())) {
-            return "Have Id in data, Try Again";
-        }
+        Food food = data.findById(id);
+        if (food == null) return "Food not found.";
 
-        boolean expired = isExpired(food);
-        countFoodType(food);
-        countExpiredOrNonExpired(expired);
-
-        return "Food Added";
+        return "Food Founded";
     }
 
     private void countExpiredOrNonExpired(boolean expired) {
@@ -70,5 +65,14 @@ public class controller {
         } 
 
         return false;
+    }
+
+    public String getReport() {
+        return String.format("--- Report ---\n"
+            + "Fresh checked: %d\n"
+            + "Pickled checked: %d\n"
+            + "Canned checked: %d\n"
+            + "Valid: %d, Expired: %d\n",
+            countFresh, countPickled, countCanned, countNonExpired, countExpired);
     }
 }
